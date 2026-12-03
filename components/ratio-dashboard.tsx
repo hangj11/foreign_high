@@ -213,8 +213,8 @@ export function RatioDashboard() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto min-h-screen w-full max-w-6xl overflow-x-hidden border-x border-border/70 bg-background shadow-sm">
-        <header className="sticky top-0 z-20 border-b border-border/80 bg-background/95 px-4 pb-3 pt-[max(env(safe-area-inset-top),1rem)] backdrop-blur-md md:px-8">
+      <div className="mx-auto min-h-screen w-full max-w-6xl overflow-x-clip border-x border-border/70 bg-background shadow-sm">
+        <header className="px-4 pb-1 pt-[max(env(safe-area-inset-top),1rem)] md:px-8">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="mb-1 text-[11px] font-semibold tracking-[0.18em] text-primary">SEOUL · ADMISSIONS</p>
@@ -229,7 +229,10 @@ export function RatioDashboard() {
             <span>마지막 갱신: <time className="tabular-nums">{formatTime(lastUpdated)}</time></span>
             <span aria-hidden="true">·</span><span>자동 새로고침 30초</span>
           </div>
-          <nav aria-label="언어 및 학교별 탭" className="-mx-4 mt-3 overflow-x-auto px-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          
+        </header>
+        <div className="sticky top-0 z-30 border-b border-border/80 bg-background/95 px-4 py-2 backdrop-blur-md md:px-8">
+<nav aria-label="언어 및 학교별 탭" className="overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             <div className="flex w-max min-w-full gap-2">
               {tabs.map((tab) => {
                 const count = tab.id === SCHOOL_TAB.id ? null : units.filter((unit) => unit.language === tab.id).length
@@ -245,7 +248,7 @@ export function RatioDashboard() {
               })}
             </div>
           </nav>
-        </header>
+        </div>
 
         <main
           className="min-h-[60vh] touch-pan-y px-4 pb-8 pt-5 md:px-8 md:pt-7"
