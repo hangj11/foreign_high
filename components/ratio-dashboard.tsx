@@ -126,6 +126,8 @@ export function RatioDashboard() {
     })),
   )), [data])
   const tabs = useMemo(() => {
+    // 데이터가 아직 없거나 불러오기에 실패해도 언어 탭은 항상 보이게 한다.
+    if (units.length === 0) return [...LANGUAGE_TABS, SCHOOL_TAB]
     const present = new Set(units.map((unit) => unit.language))
     return [
       ...LANGUAGE_TABS.filter((tab) => present.has(tab.id)),
